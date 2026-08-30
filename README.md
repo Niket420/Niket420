@@ -43,18 +43,18 @@ class Niket:
 
 ##  LET'S CONNECT`
 
-<br/>
+
 
 <a href="https://www.linkedin.com/in/niketanand07/">
 <img src="https://img.shields.io/badge/LinkedIn-Niket_Anand-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
 </a>
 
-<br/><br/><br/>
+<br/>
 
 <samp>
 "Building the model is only part of the problem. The real challenge is engineering the systems that make it production-ready."
 </samp>
 
-<br/><br/>
+<br/>
 
 </div>
