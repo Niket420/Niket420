@@ -4,12 +4,10 @@
 ========================================================= -->
 
 <div align="center">
-<br/>
+
 
 # `NIKET / ANAND`
 ### Machine Learning Engineer · Builder · IIT Madras '26
-<br/>
----
 
 ### `> whoami`
 
