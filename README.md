@@ -1,59 +1,33 @@
 <div align="center">
 
-<img src="header.svg" alt="Niket Anand - AI Engineer" width="100%"/>
+<img src="header.svg" alt="Niket Anand - AI/ML Engineer" width="100%"/>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-niketanand07-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/niketanand07)
-[![Email](https://img.shields.io/badge/Email-niketanand420%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:niketanand420@gmail.com)
-[![Live portfolio](https://img.shields.io/badge/Live%20portfolio-cursor--reactive%20sky-58a6ff)](https://Niket420.github.io)
+[LinkedIn](https://linkedin.com/in/niketanand07) · [Email](mailto:niketanand420@gmail.com) · [Portfolio](https://Niket420.github.io)
 
 </div>
 
-## About
+AI/ML engineer based in India, working on production ML systems and LLM applications on AWS. B.Tech from IIT Madras (Naval Architecture and Ocean Engineering, 2026).
 
-AI/ML engineer (IIT Madras, B.Tech 2026). I build LLM-powered systems, agentic workflows and production ML infrastructure on AWS.
+## Experience
 
-- Currently: ML Engineer at Credit Saison India, shipping risk-model pipelines and AWS (Lambda) services to production
-- Previously: LLM document automation at LiquidMind.AI, generative AI at Jidoka Technologies, video stabilization research at IIT Madras
+- **ML Engineer, Credit Saison India** (2026 - present). Risk-model pipelines and AWS Lambda services in production. Implemented RBI-mandated income and obligation estimation with the risk team.
+- **AI Developer, LiquidMind.AI** (2025). LLM-based document automation using Mistral OCR and Azure OpenAI. Cut compliance review time from about 3 hours to 15 minutes across 300+ documents a day.
+- **Generative AI Intern, Jidoka Technologies** (2024-25). Synthetic data generation with ControlNet, Flux and Stable Diffusion; ComfyUI workflows, DreamBooth and LoRA fine-tuning.
+- **Research Intern, IIT Madras** (2024-25). Video stabilization using RIFE-based frame interpolation.
 
-## Impact
+## Projects
 
-| Result | Where |
-| --- | --- |
-| 10x faster compliance checks, 3 hours down to 15 minutes for 300+ documents a day | LiquidMind.AI |
-| Productionized RBI-mandated income and obligation estimation | Credit Saison |
-| Better video stability: +10-15% with RIFE-based interpolation | IIT Madras research |
-| BCEWithLogitsLoss 0.23 on 206-class bioacoustic classification | BirdCLEF+ 2025 |
+- [CodeClik](https://github.com/Niket420/CodeClik): browser-based code editor with an AI coding agent, live preview, terminal and Git integration.
+- [Orbito](https://github.com/Niket420/Orbito): voice assistant for macOS (Swift).
+- [Cardclub](https://github.com/Niket420/Cardclub): browser card games, no login (TypeScript).
+- [Data_version_control](https://github.com/Niket420/Data_version_control): MLOps pipeline with FastAPI serving, DVC and MongoDB.
+- [Downsampling_Interpolated_Video](https://github.com/Niket420/Downsampling_Interpolated_Video): video stabilization research code.
+- BirdCLEF+ 2025: 206-class bird audio classification (EfficientNet ensemble, SSAST).
 
-## Featured projects
+## Education
 
-| Project | What it does |
-| --- | --- |
-| [CodeClik](https://github.com/Niket420/CodeClik) | Agentic AI code editor: prompt to working app, AST-based context engine, runs in the browser |
-| BirdCLEF+ 2025 | Audio classification with energy-based VAD, EfficientNet ensemble and SSAST |
-| MLOps portfolio | FastAPI serving, DVC CI pipeline, Airflow-style orchestration, MongoDB storage |
+B.Tech, Naval Architecture and Ocean Engineering, IIT Madras, 2022-2026. CGPA 8.17/10.
 
-> Pin your 6 best repos on your profile and link each project above to its own repo.
+## Contact
 
-## Tech stack
-
-![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/-PyTorch-EE4C2C?logo=pytorch&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/-TensorFlow-FF6F00?logo=tensorflow&logoColor=white)
-![LangChain](https://img.shields.io/badge/-LangChain-1C3C3C)
-![FastAPI](https://img.shields.io/badge/-FastAPI-009688?logo=fastapi&logoColor=white)
-![AWS](https://img.shields.io/badge/-AWS-232F3E?logo=amazonaws&logoColor=white)
-![Docker](https://img.shields.io/badge/-Docker-2496ED?logo=docker&logoColor=white)
-![Airflow](https://img.shields.io/badge/-Airflow-017CEE?logo=apacheairflow&logoColor=white)
-![MongoDB](https://img.shields.io/badge/-MongoDB-47A248?logo=mongodb&logoColor=white)
-![Grafana](https://img.shields.io/badge/-Grafana-F46800?logo=grafana&logoColor=white)
-![Prometheus](https://img.shields.io/badge/-Prometheus-E6522C?logo=prometheus&logoColor=white)
-![Git](https://img.shields.io/badge/-Git-F05032?logo=git&logoColor=white)
-
-## GitHub stats
-
-<div align="center">
-
-![Stats](https://github-readme-stats.vercel.app/api?username=Niket420&show_icons=true&theme=github_dark&hide_border=true)
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Niket420&layout=compact&theme=github_dark&hide_border=true)
-
-</div>
+niketanand420@gmail.com · [linkedin.com/in/niketanand07](https://linkedin.com/in/niketanand07)

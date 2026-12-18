@@ -41,7 +41,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;color:#e6edf3;
 <div id="stats">
 <div class="st"><b data-n="300" data-s="+">0</b><span>docs processed daily</span></div>
 <div class="st"><b data-n="15" data-s=" min">0</b><span>review time, from 3 hours</span></div>
-<div class="st"><b data-n="10" data-s="x">0</b><span>faster processing</span></div>
+<div class="st"><b data-n="4" data-s="">0</b><span>industry and research roles</span></div>
 <div class="st"><b data-n="206" data-s="">0</b><span>class audio model</span></div>
 </div>
 <div class="sub">Drag the globe. Hover stars with the telescope; click one to pin it and open its repo. The sky matches your local time. Type <span style="color:#e6edf3">help</span>, or <span style="color:#e6edf3">play</span>.</div>
@@ -154,7 +154,7 @@ if(!game.on){ctx.fillStyle='rgba(200,210,220,0.9)';ctx.font='12px Courier New,mo
 for(var b2=bursts.length-1;b2>=0;b2--){var uu=bursts[b2];uu.x+=uu.vx;uu.y+=uu.vy;uu.vy+=0.04;uu.l-=0.014;if(uu.l<=0){bursts.splice(b2,1);continue;}ctx.fillStyle='rgba(230,237,243,'+uu.l+')';ctx.font='13px Courier New,monospace';ctx.fillText(uu.c,uu.x,uu.y);}
 if(sn.on)drawSnake();
 requestAnimationFrame(frame);}
-function endGame(){game.on=false;if(game.score>game.best)game.best=game.score;say('game over. score '+game.score+' (best '+game.best+')','bl');if(game.score>=12)say('you caught enough skills to hire me. type: hire','ok');else say('type play to try again.','dim');}
+function endGame(){game.on=false;if(game.score>game.best)game.best=game.score;say('game over. score '+game.score+' (best '+game.best+')','bl');if(game.score>=12)say('nice run. type contact to get in touch','ok');else say('type play to try again.','dim');}
 var lines=['AI Engineer | LLMs | Agentic AI','Trained as a naval architect. Building AI for a living.','Production ML on AWS'],li=0,ci=0,dir=1,el=document.getElementById('typed');
 function type(){var l=lines[li];if(dir===1){ci++;el.textContent=l.slice(0,ci);if(ci>=l.length){dir=0;setTimeout(function(){dir=-1;type()},1600);return;}}else if(dir===-1){ci--;el.textContent=l.slice(0,ci);if(ci<=0){dir=1;li=(li+1)%lines.length;}}setTimeout(type,dir===-1?20:50);}
 setInterval(function(){var c=document.getElementById('cur');c.style.visibility=c.style.visibility==='hidden'?'visible':'hidden';},500);
@@ -202,7 +202,7 @@ experience:function(){say('ML Engineer, Credit Saison India (2026-)\nAI Develope
 education:function(){say('B.Tech, Naval Architecture and Ocean Engineering. IIT Madras, 2022-2026. CGPA 8.17/10');},
 neofetch:function(){say('        /|          niket@iitm\n       / |          ------------\n      /__|__        role     AI/ML engineer\n  ___|_______|__    edu      IIT Madras, 2026\n  \\_____________/   now      Credit Saison India\n~~~~~~~~~~~~~~~~~   stack    Python, PyTorch, AWS\n                    focus    LLMs, agents, MLOps','bl');},
 contact:function(){links();},
-hire:function(){say('Great decision. Reach me here:','ok');links();burst(W/2,H/2,70);},
+hire:function(){say('Happy to talk. Reach me here:','ok');links();},
 play:function(){sn.on=false;game.on=true;game.score=0;game.lives=3;game.tok=[];game.x=W/2;game.tx=W/2-66;say('catch green skills with the ship. avoid red bugs. mouse or arrow keys. esc to quit.','dim');inp.blur();},
 clear:function(){out.innerHTML='';}};
 inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){var v=inp.value.trim().toLowerCase();inp.value='';if(!v)return;hist.push(v);hi=hist.length;say('> '+v,'dim');run(v);}
