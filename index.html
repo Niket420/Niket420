@@ -152,6 +152,7 @@ gh.style.display='block';gh.textContent='score '+game.score+'   lives '+game.liv
 var shY=oy-34+Math.sin(game.x*0.018+t*0.035)*5;ctx.textAlign='left';ctx.font='13px Courier New,monospace';ctx.fillStyle='rgba(230,237,243,0.95)';for(var s2=0;s2<SHIP.length;s2++)ctx.fillText(SHIP[s2],game.x,shY+s2*13);
 if(!game.on){ctx.fillStyle='rgba(200,210,220,0.9)';ctx.font='12px Courier New,monospace';ctx.fillText('B.Tech, Naval Architecture and Ocean Engineering, IIT Madras   >>>   now building AI',Math.max(20,Math.min(game.x,W-560)),oy+96);}
 for(var b2=bursts.length-1;b2>=0;b2--){var uu=bursts[b2];uu.x+=uu.vx;uu.y+=uu.vy;uu.vy+=0.04;uu.l-=0.014;if(uu.l<=0){bursts.splice(b2,1);continue;}ctx.fillStyle='rgba(230,237,243,'+uu.l+')';ctx.font='13px Courier New,monospace';ctx.fillText(uu.c,uu.x,uu.y);}
+if(sn.on)drawSnake();
 requestAnimationFrame(frame);}
 function endGame(){game.on=false;if(game.score>game.best)game.best=game.score;say('game over. score '+game.score+' (best '+game.best+')','bl');if(game.score>=12)say('you caught enough skills to hire me. type: hire','ok');else say('type play to try again.','dim');}
 var lines=['AI Engineer | LLMs | Agentic AI','Trained as a naval architect. Building AI for a living.','Production ML on AWS'],li=0,ci=0,dir=1,el=document.getElementById('typed');
@@ -160,8 +161,39 @@ setInterval(function(){var c=document.getElementById('cur');c.style.visibility=c
 var out=document.getElementById('out'),inp=document.getElementById('in'),hist=[],hi=0;
 function say(txt,cls){var d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;out.appendChild(d);out.scrollTop=out.scrollHeight;}
 function links(){var d=document.createElement('div');[['github','https://github.com/niket420'],['linkedin','https://linkedin.com/in/niketanand07'],['email','mailto:niketanand420@gmail.com']].forEach(function(p,i){if(i)d.appendChild(document.createTextNode('  |  '));var a=document.createElement('a');a.href=p[1];a.target='_blank';a.rel='noopener';a.textContent=p[0];d.appendChild(a);});out.appendChild(d);out.scrollTop=out.scrollHeight;}
+var typ=null,sn={on:false,d:[1,0],nd:[1,0],body:[],f:[0,0],score:0,best:0,k:0,C:26,R:14,dead:false};
+function run(v){if(typ){var el=(Date.now()-typ.t)/1000,ok=0,A=v,B=typ.p;for(var i=0;i<B.length;i++)if(A[i]===B[i])ok++;var acc=Math.round(ok/B.length*100),wpm=Math.round(B.split(' ').length/(el/60));say('time '+el.toFixed(1)+'s   speed '+wpm+' wpm   accuracy '+acc+'%',acc>90?'ok':'bl');say(wpm>=60&&acc>90?'fast. you might be a compiler.':'type typing to try again.','dim');typ=null;return;}
+var parts=v.replace(/^sudo\s+/,'').split(/\s+/),name=parts[0],arg=parts.slice(1).join(' ');
+if(v==='rm -rf /'||v==='sudo rm -rf /'){say('nice try. permission denied.','dim');return;}
+if(CMD.hasOwnProperty(name)&&name!=='run')CMD[name](arg);else say('command not found: '+v+'. try help','dim');}
+function startSnake(){if(game.on)endGame();sn.on=true;sn.dead=false;sn.d=[1,0];sn.nd=[1,0];sn.body=[[6,7],[5,7],[4,7]];sn.score=0;sn.k=0;food();say('snake: arrows or WASD, esc to quit. eat the orange *','dim');inp.blur();}
+function food(){do{sn.f=[Math.floor(Math.random()*sn.C),Math.floor(Math.random()*sn.R)];}while(sn.body.some(function(b){return b[0]===sn.f[0]&&b[1]===sn.f[1];}));}
+function endSnake(){sn.on=false;if(sn.score>sn.best)sn.best=sn.score;say('snake over. score '+sn.score+' (best '+sn.best+')','bl');}
+function drawSnake(){var cw=16,ch=20,gw=sn.C*cw,gh2=sn.R*ch,x0=(W-gw)/2,y0=Math.max(70,H*0.36-gh2/2);
+if(!sn.dead&&++sn.k%Math.max(4,9-Math.floor(sn.score/4))===0){sn.d=sn.nd;var h=sn.body[0],n=[h[0]+sn.d[0],h[1]+sn.d[1]];
+if(n[0]<0||n[1]<0||n[0]>=sn.C||n[1]>=sn.R||sn.body.some(function(b){return b[0]===n[0]&&b[1]===n[1];})){sn.dead=true;burst(W/2,y0+gh2/2,40);setTimeout(function(){if(sn.on)endSnake();},900);}
+else{sn.body.unshift(n);if(n[0]===sn.f[0]&&n[1]===sn.f[1]){sn.score++;food();}else sn.body.pop();}}
+ctx.fillStyle='rgba(5,7,13,0.82)';ctx.fillRect(x0-12,y0-34,gw+24,gh2+56);ctx.strokeStyle='#30363d';ctx.strokeRect(x0-12,y0-34,gw+24,gh2+56);
+ctx.textAlign='left';ctx.font='13px Courier New,monospace';ctx.fillStyle='#8b949e';ctx.fillText('snake   score '+sn.score+'   (esc to quit)',x0,y0-16);
+ctx.textAlign='center';ctx.font='16px Courier New,monospace';
+for(var y=0;y<sn.R;y++)for(var x=0;x<sn.C;x++){ctx.fillStyle='rgba(139,148,158,0.18)';ctx.fillText('.',x0+x*cw+cw/2,y0+y*ch+ch/2);}
+ctx.fillStyle='#ffa657';ctx.fillText('*',x0+sn.f[0]*cw+cw/2,y0+sn.f[1]*ch+ch/2);
+sn.body.forEach(function(b,i){ctx.fillStyle=sn.dead?'#f85149':i?'#3fb950':'#e6edf3';ctx.fillText(i?'o':'@',x0+b[0]*cw+cw/2,y0+b[1]*ch+ch/2);});}
 var CMD={
-help:function(){say('about, projects, skills, experience, education, neofetch, contact, hire, play, clear','dim');},
+help:function(){say('info:   about projects skills experience education neofetch whoami contact hire\nopen:   open <project>  github  linkedin  cat <file>\ngames:  play (catch skills)  snake  typing (speed test)\nfun:    theme <night|dawn|day|dusk>  date  echo  history  coffee\nkeys:   Tab completes, Up/Down history, / focuses terminal, Esc quits games','dim');},
+whoami:function(){say('visitor@niket  (you are exploring the portfolio of Niket Anand)');},
+date:function(){say(new Date().toString());},
+pwd:function(){say('/home/niket/portfolio');},
+history:function(){say(hist.length?hist.map(function(h,i){return (i+1)+'  '+h;}).join('\n'):'no history yet','dim');},
+echo:function(a){say(a||'');},
+github:function(){window.open('https://github.com/Niket420','_blank');say('opening github ...','ok');},
+linkedin:function(){window.open('https://linkedin.com/in/niketanand07','_blank');say('opening linkedin ...','ok');},
+open:function(a){if(!a){say('usage: open <project>  e.g. open orbito','dim');return;}var q=a.toLowerCase(),n=NODES.filter(function(x){return x.t.toLowerCase().indexOf(q)>=0;})[0];if(!n){say('no project matching "'+a+'". try: projects','dim');return;}pinned=n;say(n.t+' ('+CL[n.ci].name+')\n'+n.d,'ok');if(n.u)window.open(n.u,'_blank');else say('(no repo linked for this one yet)','dim');},
+cat:function(a){var F={'about.txt':'AI/ML engineer, IIT Madras 2026.','skills.txt':'Python, PyTorch, LangChain, FastAPI, AWS, Docker, Airflow','contact.txt':'niketanand420@gmail.com'};if(F[a])say(F[a]);else say(a?'cat: '+a+': no such file':'files: '+Object.keys(F).join('  '),'dim');},
+theme:function(a){var T={night:{a:'#05070d',b:'#0d1117',s:1},dawn:{a:'#1f2d52',b:'#6b4a5e',s:.6},day:{a:'#1d4e89',b:'#4f86c6',s:.3},dusk:{a:'#1a1b3a',b:'#7a3b4e',s:.6}};if(!T[a]){say('usage: theme night|dawn|day|dusk','dim');return;}PAL=T[a];MODE=a;say('theme set to '+a,'ok');},
+coffee:function(){say('   ( (\n    ) )\n  .______.\n  |      |]\n  \\      /\n   `----\'\nbrewing... one coffee for the ML engineer','bl');},
+snake:function(){startSnake();},
+typing:function(){var P=['the quick brown model overfits on the validation set','retrieval augmented generation needs good chunking','ship small ship often monitor everything','attention is all you need but data helps too'];typ={p:P[Math.floor(Math.random()*P.length)],t:0};say('typing test. type this and press Enter (timer starts now):\n\n  '+typ.p,'bl');typ.t=Date.now();},
 about:function(){say('AI/ML engineer, IIT Madras 2026. I build LLM systems, agentic workflows and production ML on AWS. Trained as a naval architect, ended up in AI.');},
 ls:function(){CMD.projects();},
 projects:function(){say('CodeClik: agentic AI code editor\nBirdCLEF+ 2025: 206-class audio classification (loss 0.23)\nMLOps portfolio: FastAPI, DVC CI, MongoDB\nChurn prediction: Random Forest, 87% accuracy, 85% F1');},
@@ -171,17 +203,18 @@ education:function(){say('B.Tech, Naval Architecture and Ocean Engineering. IIT 
 neofetch:function(){say('        /|          niket@iitm\n       / |          ------------\n      /__|__        role     AI/ML engineer\n  ___|_______|__    edu      IIT Madras, 2026\n  \\_____________/   now      Credit Saison India\n~~~~~~~~~~~~~~~~~   stack    Python, PyTorch, AWS\n                    focus    LLMs, agents, MLOps','bl');},
 contact:function(){links();},
 hire:function(){say('Great decision. Reach me here:','ok');links();burst(W/2,H/2,70);},
-play:function(){game.on=true;game.score=0;game.lives=3;game.tok=[];game.x=W/2;game.tx=W/2-66;say('catch green skills with the ship. avoid red bugs. mouse or arrow keys. esc to quit.','dim');inp.blur();},
+play:function(){sn.on=false;game.on=true;game.score=0;game.lives=3;game.tok=[];game.x=W/2;game.tx=W/2-66;say('catch green skills with the ship. avoid red bugs. mouse or arrow keys. esc to quit.','dim');inp.blur();},
 clear:function(){out.innerHTML='';}};
-inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){var v=inp.value.trim().toLowerCase();inp.value='';if(!v)return;hist.push(v);hi=hist.length;say('> '+v,'dim');var k=v.replace(/^sudo\s+/,'').replace(/\s+niket$/,'');if(CMD[k])CMD[k]();else say('command not found: '+v+'. try help','dim');}
-else if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault();}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();}else if(e.key==='Escape'){inp.blur();}});
-addEventListener('keydown',function(e){if(e.key==='Escape'&&game.on){endGame();return;}
+inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){var v=inp.value.trim().toLowerCase();inp.value='';if(!v)return;hist.push(v);hi=hist.length;say('> '+v,'dim');run(v);}
+else if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault();}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();}else if(e.key==='Tab'){e.preventDefault();var pre=inp.value.toLowerCase(),mt=Object.keys(CMD).filter(function(c){return c.indexOf(pre)===0;});if(mt.length===1)inp.value=mt[0];else if(mt.length>1)say(mt.join('  '),'dim');}else if(e.key==='Escape'){inp.blur();}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&sn.on){endSnake();return;}if(e.key==='Escape'&&game.on){endGame();return;}
+if(sn.on){var K={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]}[e.key];if(K){e.preventDefault();if(K[0]!==-sn.d[0]||K[1]!==-sn.d[1])sn.nd=K;}return;}
 if(game.on){if(e.key==='ArrowLeft'||e.key==='a')game.tx-=70;if(e.key==='ArrowRight'||e.key==='d')game.tx+=70;return;}
 if(e.key==='/'){e.preventDefault();inp.focus();}});
 var boot=document.getElementById('boot'),BL=['niket-os 1.0   (iitm kernel 2026)','[  ok  ] mounting /projects','[  ok  ] loading llm modules ...... rag, agents, tool-calling','[  ok  ] starting aws services .... lambda, ecs, s3','[  ok  ] charting constellations','[  ok  ] launching ship','','welcome, visitor.'],bi=0,started=false;
 function start(){if(started)return;started=true;boot.style.opacity='0';setTimeout(function(){boot.style.display='none';},750);type();
 document.querySelectorAll('.st b').forEach(function(b){var n=+b.getAttribute('data-n'),s=b.getAttribute('data-s'),f=0;var iv=setInterval(function(){f++;var v=Math.round(n*Math.min(1,f/40));b.textContent=v+(f>=40?s:'');if(f>=40)clearInterval(iv);},30);});
-say('type help, or try: neofetch  |  play  |  hire','dim');}
+say('type help, or try: neofetch  |  play  |  snake  |  typing  |  hire','dim');}
 var bt=setInterval(function(){if(bi<BL.length){var d=document.createElement('div');var tx=BL[bi];if(tx.indexOf('[  ok  ]')===0){var s=document.createElement('span');s.className='ok';s.textContent='[  ok  ]';d.appendChild(s);d.appendChild(document.createTextNode(tx.slice(8)));}else d.textContent=tx;boot.appendChild(d);bi++;}else{clearInterval(bt);setTimeout(start,500);}},230);
 boot.addEventListener('pointerdown',function(){clearInterval(bt);start();});
 frame();
