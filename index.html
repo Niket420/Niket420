@@ -38,13 +38,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05070d;color:#e6edf3;
 <div class="p">niket@iitm:~$ whoami</div>
 <h1>Niket Anand</h1>
 <div class="tag"><span id="typed"></span><span id="cur" style="color:#58a6ff">_</span></div>
-<div id="stats">
-<div class="st"><b data-n="300" data-s="+">0</b><span>docs processed daily</span></div>
-<div class="st"><b data-n="15" data-s=" min">0</b><span>review time, from 3 hours</span></div>
-<div class="st"><b data-n="4" data-s="">0</b><span>industry and research roles</span></div>
-<div class="st"><b data-n="206" data-s="">0</b><span>class audio model</span></div>
-</div>
-<div class="sub">Drag the globe. Hover stars with the telescope; click one to pin it and open its repo. The sky matches your local time. Type <span style="color:#e6edf3">help</span>, or <span style="color:#e6edf3">play</span>.</div>
+<div class="sub">Drag to rotate. Scroll to zoom. Click a star to open it.</div>
 </div>
 <div id="gh"></div>
 <div id="card"></div>
@@ -87,6 +81,7 @@ var PAL={night:{a:'#05070d',b:'#0d1117',s:1},dawn:{a:'#1f2d52',b:'#6b4a5e',s:.6}
 var stars=[],bursts=[],shoot=[],CH=['.','·','*','+','`',"'",'o'];
 var m={x:-999,y:-999,tx:0,ty:0,px:0,py:0,on:false},drag=null,yaw=0.6,pitch=0.35,vy=0.0025,hover=null,pinned=null,LR=140;
 var SHIP=['       /|      ','      / |      ','     /__|__    ',' ___|_______|__ ',' \\_____________/ '];
+var zoom=1,zt=1;
 var game={on:false,x:0,tx:0,tok:[],score:0,lives:3,best:0,sp:0};
 function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.floor(W*H*0.74/2500);stars=[];for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H*0.76,d:Math.random(),c:CH[Math.floor(Math.random()*CH.length)],p:Math.random()*6,ox:0,oy:0});}
 size();addEventListener('resize',size);
@@ -96,12 +91,14 @@ if(drag){var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Ma
 if(game.on)game.tx=m.x-66;});
 addEventListener('pointerdown',function(e){if(inTerm(e))return;drag={x:e.clientX,y:e.clientY,moved:0};cv.style.cursor='grabbing';});
 addEventListener('pointerup',function(e){if(!drag)return;var mv=drag.moved;drag=null;cv.style.cursor='grab';if(mv<6){if(hover){pinned=hover===pinned?null:hover;}else{pinned=null;burst(e.clientX,e.clientY,22);}}});
+addEventListener('wheel',function(e){if(e.target.closest&&e.target.closest('#term'))return;zt=Math.max(0.6,Math.min(1.8,zt-e.deltaY*0.001));},{passive:true});
+addEventListener('dblclick',function(e){if(inTerm(e))return;zt=1;yaw=0.6;pitch=0.35;});
 document.addEventListener('mouseleave',function(){m.on=false;m.x=-999;m.y=-999;});
 function burst(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*6.283,s=1+Math.random()*3;bursts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:CH[Math.floor(Math.random()*CH.length)]});}}
 function lens(x,y){return Math.max(0,1-Math.hypot(x-m.x,y-m.y)/LR);}
 function proj(p,cx,cy,Rg){var cY=Math.cos(yaw),sY=Math.sin(yaw),cP=Math.cos(pitch),sP=Math.sin(pitch);var x1=p[0]*cY+p[2]*sY,z1=-p[0]*sY+p[2]*cY,y1=p[1]*cP-z1*sP,z2=p[1]*sP+z1*cP,s=3/(3+z2);return{x:cx+x1*Rg*s,y:cy+y1*Rg*s,z:z2,s:s};}
 function lerp3(a,b,f){return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
-function frame(){t++;
+function frame(){t++;zoom+=(zt-zoom)*0.12;
 var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,PAL.a);g.addColorStop(1,PAL.b);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
 m.px+=(m.tx-m.px)*0.05;m.py+=(m.ty-m.py)*0.05;ctx.textAlign='center';ctx.textBaseline='middle';
 for(var i=0;i<stars.length;i++){var s=stars[i];s.y-=0.03+s.d*0.15;if(s.y<-10){s.y=H*0.76;s.x=Math.random()*W;}
@@ -115,7 +112,7 @@ var body=MODE==='night'?['   _..._   ','  .::::::. ',' :::::::::: ',' `::::::::\
 for(var r=0;r<body.length;r++)ctx.fillText(body[r],W-140-m.px*14,46+r*15-m.py*8);
 ctx.textAlign='center';
 if(!drag){yaw+=vy;vy+=(0.0025-vy)*0.03;pitch+=((0.32+m.ty*0.35)-pitch)*0.02;}
-var gcx=W*0.5,gcy=H*0.40,Rg=Math.min(W*0.32,H*0.30),items=[];
+var gcx=W*0.5,gcy=H*0.40,Rg=Math.min(W*0.32,H*0.30)*zoom,items=[];
 DUST.forEach(function(d){var p=proj(d,gcx,gcy,Rg);items.push({z:p.z,k:0,x:p.x,y:p.y,s:p.s,r:d[3]});});
 for(var ring=0;ring<2;ring++){for(var a2=0;a2<90;a2++){var an=a2/90*6.283+t*0.004*(ring?-1:1),rr=1.12+ring*0.18,q=ring?[Math.cos(an)*rr*0.3,Math.sin(an)*rr,Math.cos(an)*rr*0.9]:[Math.cos(an)*rr,Math.sin(an)*rr*0.18,Math.sin(an)*rr];var p2=proj(q,gcx,gcy,Rg);items.push({z:p2.z,k:1,x:p2.x,y:p2.y,s:p2.s});}}
 CL.forEach(function(c,ci){var ix=c.idx;for(var j=0;j<ix.length;j++){var A=NODES[ix[j]].p,B=NODES[ix[(j+1)%ix.length]].p;if(ix.length===3&&j===2&&false)continue;for(var f=1;f<18;f++){var p3=proj(lerp3(A,B,f/18),gcx,gcy,Rg);items.push({z:p3.z,k:2,x:p3.x,y:p3.y,s:p3.s,ci:ci});}}});
@@ -155,7 +152,7 @@ for(var b2=bursts.length-1;b2>=0;b2--){var uu=bursts[b2];uu.x+=uu.vx;uu.y+=uu.vy
 if(sn.on)drawSnake();
 requestAnimationFrame(frame);}
 function endGame(){game.on=false;if(game.score>game.best)game.best=game.score;say('game over. score '+game.score+' (best '+game.best+')','bl');if(game.score>=12)say('nice run. type contact to get in touch','ok');else say('type play to try again.','dim');}
-var lines=['AI Engineer | LLMs | Agentic AI','Trained as a naval architect. Building AI for a living.','Production ML on AWS'],li=0,ci=0,dir=1,el=document.getElementById('typed');
+var lines=["ML Engineer 1  |  Credit Saison India  |  IIT Madras '26",'Infra > Model'],li=0,ci=0,dir=1,el=document.getElementById('typed');
 function type(){var l=lines[li];if(dir===1){ci++;el.textContent=l.slice(0,ci);if(ci>=l.length){dir=0;setTimeout(function(){dir=-1;type()},1600);return;}}else if(dir===-1){ci--;el.textContent=l.slice(0,ci);if(ci<=0){dir=1;li=(li+1)%lines.length;}}setTimeout(type,dir===-1?20:50);}
 setInterval(function(){var c=document.getElementById('cur');c.style.visibility=c.style.visibility==='hidden'?'visible':'hidden';},500);
 var out=document.getElementById('out'),inp=document.getElementById('in'),hist=[],hi=0;
