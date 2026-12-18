@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niket Anand | AI Engineer</title>
+<meta name="description" content="AI/ML engineer. Trained as a naval architect, building LLM systems and production ML on AWS.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#05070d;color:#e6edf3;font-family:'Courier New',monospace}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#hud{position:fixed;left:26px;top:22px;pointer-events:none;max-width:72vw;z-index:3}
+#hud .p{color:#58a6ff;font-size:13px}
+#hud h1{margin:6px 0 4px;font-size:clamp(28px,5vw,46px);font-weight:bold;letter-spacing:1px}
+#hud .tag{font-size:clamp(13px,2vw,16px);min-height:22px}
+#hud .sub{font-size:12px;color:#8b949e;margin-top:8px;max-width:420px;line-height:1.5}
+#stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.st{border:1px solid #30363d;border-radius:8px;padding:6px 10px;background:rgba(5,7,13,.65)}
+.st b{display:block;font-size:17px;font-weight:bold}
+.st span{font-size:11px;color:#8b949e}
+#card{position:fixed;display:none;max-width:270px;background:rgba(5,7,13,.95);border:1px solid #30363d;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;pointer-events:none;z-index:5}
+#card b{display:block;font-size:14px;margin-bottom:2px;font-weight:bold}
+#card i{display:block;font-style:normal;font-size:11px;margin-bottom:6px}
+#term{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(640px,92vw);background:rgba(5,7,13,.9);border:1px solid #30363d;border-radius:8px;font-size:13px;z-index:6}
+#out{max-height:150px;overflow-y:auto;padding:10px 12px 0;line-height:1.5;white-space:pre-wrap}
+#out a{color:#58a6ff}
+#row{display:flex;gap:8px;padding:8px 12px 10px}
+#row span{color:#58a6ff;white-space:nowrap}
+#in{flex:1;background:transparent;border:0;outline:0;color:#e6edf3;font:inherit;min-width:0}
+.dim{color:#8b949e}.ok{color:#3fb950}.bl{color:#58a6ff}
+#boot{position:fixed;inset:0;background:#05070d;z-index:20;padding:8vh 7vw;font-size:14px;line-height:1.7;color:#8b949e;transition:opacity .7s;cursor:pointer;white-space:pre-wrap}
+#boot .ok{color:#3fb950}
+#gh{position:fixed;top:22px;left:50%;transform:translateX(-50%);font-size:16px;z-index:3;pointer-events:none;display:none;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+<div class="p">niket@iitm:~$ whoami</div>
+<h1>Niket Anand</h1>
+<div class="tag"><span id="typed"></span><span id="cur" style="color:#58a6ff">_</span></div>
+<div id="stats">
+<div class="st"><b data-n="300" data-s="+">0</b><span>docs processed daily</span></div>
+<div class="st"><b data-n="15" data-s=" min">0</b><span>review time, from 3 hours</span></div>
+<div class="st"><b data-n="10" data-s="x">0</b><span>faster processing</span></div>
+<div class="st"><b data-n="206" data-s="">0</b><span>class audio model</span></div>
+</div>
+<div class="sub">Drag the globe. Hover stars with the telescope; click one to pin it and open its repo. The sky matches your local time. Type <span style="color:#e6edf3">help</span>, or <span style="color:#e6edf3">play</span>.</div>
+</div>
+<div id="gh"></div>
+<div id="card"></div>
+<div id="term">
+<div id="out"></div>
+<div id="row"><span>visitor@niket:~$</span><input id="in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal command"></div>
+</div>
+<div id="boot"></div>
+<script>
+var cv=document.getElementById('c'),ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1,W,H,t=0;
+function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;var q=Math.imul(a^a>>>15,1|a);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296;};}
+var RN=mul(11);
+var CL=[
+{name:'LLMs & Agents',rgb:'88,166,255',c:[-0.72,-0.1,0.3],nodes:[
+['CodeClik','Browser-based IDE with a built-in AI coding agent, live preview, terminal and Git integration. Tool calling and an AST-based context engine.','CodeClik'],
+['Trade-document RAG','RAG for trade documents: interactive queries, missing-field detection, suggestions. LiquidMind.AI'],
+['Compliance automation','Mistral OCR + Azure OpenAI GPT: review time from 3 hours to 15 minutes, 300+ documents a day.'],
+['News agent','Agentic workflow: NewsAPI to LinkedIn posts through Slack commands.']]},
+{name:'Cloud & MLOps',rgb:'63,185,80',c:[0.7,-0.25,-0.35],nodes:[
+['Production ML on AWS','Lambda functions and processing components, production monitoring. Credit Saison India.'],
+['Load testing','Locust load tests; infrastructure tuned to reduce latency.'],
+['RBI income logic','RBI-mandated income and obligation estimation, validated with the risk team and shipped.'],
+['MLOps portfolio','FastAPI REST serving, DVC-powered CI pipeline, MongoDB storage, email alerts.','Data_version_control']]},
+{name:'Vision & Gen AI',rgb:'210,153,255',c:[0.05,0.62,0.55],nodes:[
+['Synthetic data','ControlNet, Flux, Stable Diffusion; 20+ ComfyUI workflows; DreamBooth + LoRA. +35% dataset variety. Jidoka.'],
+['Video stabilization','RIFE-based interpolation pipeline: +10-15% stability. Research at IIT Madras.','Downsampling_Interpolated_Video'],
+['BirdCLEF+ 2025','206-class bioacoustic classification: VAD, EfficientNet ensemble, SSAST. Loss 0.23.']]},
+{name:'Builder Projects',rgb:'255,166,87',c:[-0.15,-0.7,-0.5],nodes:[
+['Orbito','Voice assistant for macOS that controls everything on your Mac. Swift, MIT license.','Orbito'],
+['Cardclub','Play games without an app or login. TypeScript.','Cardclub'],
+['Agentic-TraderR','Agentic AI project. TypeScript.','Agentic-TraderR'],
+['healthcare-agentic-ai','Agentic AI for healthcare. Python.','healthcare-agentic-ai'],
+['RAG with reflection memory','RAG pipeline with a reflection memory. Python.','RAG_with_Reflection_Memory'],
+['Negotiable chatbot','Negotiation chatbot. Python.','NegotiableChatBot']]}];
+var NODES=[],DUST=[];
+CL.forEach(function(c,ci){c.idx=[];c.nodes.forEach(function(n){var p=[c.c[0]+(RN()-.5)*.8,c.c[1]+(RN()-.5)*.8,c.c[2]+(RN()-.5)*.8],l=Math.hypot(p[0],p[1],p[2]);if(l>0.95)p=[p[0]/l*.95,p[1]/l*.95,p[2]/l*.95];var o={t:n[0],d:n[1],p:p,ci:ci,u:n[2]?'https://github.com/Niket420/'+n[2]:null};c.idx.push(NODES.length);NODES.push(o);});});
+for(var i=0;i<150;i++){var a=RN()*6.283,b=Math.acos(2*RN()-1),r=0.45+RN()*0.55;DUST.push([r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a),RN()]);}
+var hr=new Date().getHours(),MODE=(hr>=19||hr<5)?'night':hr<8?'dawn':hr<17?'day':'dusk';
+var PAL={night:{a:'#05070d',b:'#0d1117',s:1},dawn:{a:'#1f2d52',b:'#6b4a5e',s:.6},day:{a:'#1d4e89',b:'#4f86c6',s:.3},dusk:{a:'#1a1b3a',b:'#7a3b4e',s:.6}}[MODE];
+var stars=[],bursts=[],shoot=[],CH=['.','·','*','+','`',"'",'o'];
+var m={x:-999,y:-999,tx:0,ty:0,px:0,py:0,on:false},drag=null,yaw=0.6,pitch=0.35,vy=0.0025,hover=null,pinned=null,LR=140;
+var SHIP=['       /|      ','      / |      ','     /__|__    ',' ___|_______|__ ',' \\_____________/ '];
+var game={on:false,x:0,tx:0,tok:[],score:0,lives:3,best:0,sp:0};
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.floor(W*H*0.74/2500);stars=[];for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H*0.76,d:Math.random(),c:CH[Math.floor(Math.random()*CH.length)],p:Math.random()*6,ox:0,oy:0});}
+size();addEventListener('resize',size);
+function inTerm(e){return e.target&&e.target.closest&&e.target.closest('#term,#boot');}
+addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY;m.tx=m.x/W-0.5;m.ty=m.y/H-0.5;m.on=true;
+if(drag){var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*0.006;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*0.004));vy=dx*0.006;drag.x=e.clientX;drag.y=e.clientY;}
+if(game.on)game.tx=m.x-66;});
+addEventListener('pointerdown',function(e){if(inTerm(e))return;drag={x:e.clientX,y:e.clientY,moved:0};cv.style.cursor='grabbing';});
+addEventListener('pointerup',function(e){if(!drag)return;var mv=drag.moved;drag=null;cv.style.cursor='grab';if(mv<6){if(hover){pinned=hover===pinned?null:hover;}else{pinned=null;burst(e.clientX,e.clientY,22);}}});
+document.addEventListener('mouseleave',function(){m.on=false;m.x=-999;m.y=-999;});
+function burst(x,y,n){for(var i=0;i<n;i++){var a=Math.random()*6.283,s=1+Math.random()*3;bursts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:CH[Math.floor(Math.random()*CH.length)]});}}
+function lens(x,y){return Math.max(0,1-Math.hypot(x-m.x,y-m.y)/LR);}
+function proj(p,cx,cy,Rg){var cY=Math.cos(yaw),sY=Math.sin(yaw),cP=Math.cos(pitch),sP=Math.sin(pitch);var x1=p[0]*cY+p[2]*sY,z1=-p[0]*sY+p[2]*cY,y1=p[1]*cP-z1*sP,z2=p[1]*sP+z1*cP,s=3/(3+z2);return{x:cx+x1*Rg*s,y:cy+y1*Rg*s,z:z2,s:s};}
+function lerp3(a,b,f){return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
+function frame(){t++;
+var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,PAL.a);g.addColorStop(1,PAL.b);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+m.px+=(m.tx-m.px)*0.05;m.py+=(m.ty-m.py)*0.05;ctx.textAlign='center';ctx.textBaseline='middle';
+for(var i=0;i<stars.length;i++){var s=stars[i];s.y-=0.03+s.d*0.15;if(s.y<-10){s.y=H*0.76;s.x=Math.random()*W;}
+var px=s.x-m.px*24*(0.3+s.d),py=s.y-m.py*24*(0.3+s.d),dx=px-m.x,dy=py-m.y,dist=Math.hypot(dx,dy),near=Math.max(0,1-dist/LR);
+var tx=dist>0?dx/dist*near*24:0,ty=dist>0?dy/dist*near*24:0;s.ox+=(tx-s.ox)*0.1;s.oy+=(ty-s.oy)*0.1;
+var a=Math.min(1,((0.2+0.45*s.d)*(0.6+0.4*Math.sin(t*0.05+s.p)))*PAL.s+near*0.5);
+ctx.fillStyle=near>0.05?'rgba(88,166,255,'+a+')':'rgba(180,190,200,'+a+')';ctx.font=(9+s.d*6+near*6)+'px Courier New,monospace';ctx.fillText(s.c,px+s.ox,py+s.oy);}
+if(MODE==='night'){for(var bd=0;bd<2;bd++){for(var x=0;x<W;x+=16){var y0=H*(0.06+bd*0.07)+Math.sin(x*0.008+t*0.012+bd*2)*28;for(var k=0;k<7;k++){var al=Math.sin(k/6*3.1416)*0.2*(0.6+0.4*Math.sin(x*0.02+t*0.02));ctx.fillStyle=bd?'rgba(88,200,200,'+al+')':'rgba(63,185,80,'+al+')';ctx.font='13px Courier New,monospace';ctx.fillText('|',x,y0+k*9);}}}}
+ctx.textAlign='left';ctx.font='13px Courier New,monospace';ctx.fillStyle=MODE==='night'?'rgba(230,237,243,0.8)':'rgba(255,224,130,0.95)';
+var body=MODE==='night'?['   _..._   ','  .::::::. ',' :::::::::: ',' `::::::::\' ','   `"""`   ']:['   \\ | /   ','  .-"""-.  ','--|  O  |--','  `-...-\'  ','   / | \\   '];
+for(var r=0;r<body.length;r++)ctx.fillText(body[r],W-140-m.px*14,46+r*15-m.py*8);
+ctx.textAlign='center';
+if(!drag){yaw+=vy;vy+=(0.0025-vy)*0.03;pitch+=((0.32+m.ty*0.35)-pitch)*0.02;}
+var gcx=W*0.5,gcy=H*0.40,Rg=Math.min(W*0.32,H*0.30),items=[];
+DUST.forEach(function(d){var p=proj(d,gcx,gcy,Rg);items.push({z:p.z,k:0,x:p.x,y:p.y,s:p.s,r:d[3]});});
+for(var ring=0;ring<2;ring++){for(var a2=0;a2<90;a2++){var an=a2/90*6.283+t*0.004*(ring?-1:1),rr=1.12+ring*0.18,q=ring?[Math.cos(an)*rr*0.3,Math.sin(an)*rr,Math.cos(an)*rr*0.9]:[Math.cos(an)*rr,Math.sin(an)*rr*0.18,Math.sin(an)*rr];var p2=proj(q,gcx,gcy,Rg);items.push({z:p2.z,k:1,x:p2.x,y:p2.y,s:p2.s});}}
+CL.forEach(function(c,ci){var ix=c.idx;for(var j=0;j<ix.length;j++){var A=NODES[ix[j]].p,B=NODES[ix[(j+1)%ix.length]].p;if(ix.length===3&&j===2&&false)continue;for(var f=1;f<18;f++){var p3=proj(lerp3(A,B,f/18),gcx,gcy,Rg);items.push({z:p3.z,k:2,x:p3.x,y:p3.y,s:p3.s,ci:ci});}}});
+var best=null,bdist=28;
+NODES.forEach(function(n){var p=proj(n.p,gcx,gcy,Rg);n.sx=p.x;n.sy=p.y;n.sz=p.z;n.ss=p.s;items.push({z:p.z,k:3,n:n,x:p.x,y:p.y,s:p.s});if(p.z<0.55){var d=Math.hypot(p.x-m.x,p.y-m.y);if(d<bdist){bdist=d;best=n;}}});
+items.sort(function(a,b){return b.z-a.z;});
+items.forEach(function(it){var fa=0.28+0.72*(1-(it.z+1)/2);
+if(it.k===0){var L=lens(it.x,it.y);ctx.fillStyle='rgba(200,210,220,'+Math.min(1,(0.15+it.r*0.35)*fa*1.6+L*0.5)+')';ctx.font=(8+it.s*4+L*5)+'px Courier New,monospace';ctx.fillText('.',it.x,it.y);}
+else if(it.k===1){ctx.fillStyle='rgba(139,148,158,'+(0.12+fa*0.25)+')';ctx.font='11px Courier New,monospace';ctx.fillText('·',it.x,it.y);}
+else if(it.k===2){var c2=CL[it.ci],L2=lens(it.x,it.y);ctx.fillStyle='rgba('+c2.rgb+','+Math.min(1,fa*0.45+L2*0.7)+')';ctx.font='12px Courier New,monospace';ctx.fillText('·',it.x,it.y);}
+else{var n=it.n,c3=CL[n.ci],L3=lens(n.sx,n.sy),pulse=1+0.12*Math.sin(t*0.07+n.p[0]*5),hv=n===hover||n===pinned;
+ctx.fillStyle='rgba('+c3.rgb+','+Math.min(1,fa+0.2)+')';ctx.font=((15+L3*8+(hv?6:0))*n.ss*pulse)+'px Courier New,monospace';ctx.fillText('*',n.sx,n.sy);
+if(n.sz<0.35||hv){ctx.textAlign='left';ctx.font='12px Courier New,monospace';ctx.fillStyle='rgba(230,237,243,'+(hv?1:Math.min(0.85,0.35+L3+fa*0.3))+')';ctx.fillText(n.t,n.sx+14,n.sy-11);ctx.textAlign='center';}}});
+hover=best;cv.style.cursor=drag?'grabbing':(hover?'pointer':'grab');
+CL.forEach(function(c){var sx=0,sy=0,cnt=0;c.idx.forEach(function(k){var n=NODES[k];if(n.sz<0.4){sx+=n.sx;sy+=n.sy;cnt++;}});if(cnt>1){var L=lens(sx/cnt,sy/cnt);ctx.font='11px Courier New,monospace';ctx.fillStyle='rgba('+c.rgb+','+(0.35+L*0.65)+')';ctx.fillText('~ '+c.name.toLowerCase()+' ~',sx/cnt,sy/cnt+54);}});
+var cd=document.getElementById('card'),show=pinned||hover;
+if(show){cd.style.display='block';if(cd._n!==show){cd._n=show;cd.innerHTML='';var b=document.createElement('b'),k=document.createElement('i'),p=document.createElement('div');b.textContent=show.t;k.textContent=CL[show.ci].name;k.style.color='rgb('+CL[show.ci].rgb+')';p.textContent=show.d;cd.appendChild(b);cd.appendChild(k);cd.appendChild(p);if(show.u){var l=document.createElement('a');l.href=show.u;l.target='_blank';l.rel='noopener';l.textContent='open on GitHub >';l.style.cssText='display:block;margin-top:8px;color:#58a6ff';cd.appendChild(l);}}
+cd.style.pointerEvents=pinned?'auto':'none';
+cd.style.left=Math.max(8,Math.min(W-290,show.sx+18))+'px';cd.style.top=Math.max(8,Math.min(H-220,show.sy+12))+'px';}else{cd.style.display='none';cd._n=null;}
+if(Math.random()<0.005&&shoot.length<2)shoot.push({x:W*(0.4+Math.random()*0.6),y:Math.random()*H*0.3});
+for(var k2=shoot.length-1;k2>=0;k2--){var q=shoot[k2];q.x-=7;q.y+=3.5;for(var j=0;j<12;j++){ctx.fillStyle='rgba(230,237,243,'+(1-j/12)+')';ctx.font='13px Courier New,monospace';ctx.fillText(j===0?'*':'.',q.x+j*7,q.y-j*3.5);}if(q.x<-100||q.y>H*0.76)shoot.splice(k2,1);}
+var oy=H*0.80;ctx.textAlign='center';
+for(var row=0;row<5;row++){for(var x2=0;x2<W+10;x2+=10){var y2=oy+row*16+Math.sin(x2*0.018+t*0.035*(1+row*0.25))*5+Math.sin(x2*0.05-t*0.02)*2;
+if(m.on&&m.y>oy-30){var rd=Math.hypot(x2-m.x,y2-m.y);y2+=Math.sin(rd*0.09-t*0.18)*7*Math.exp(-rd/130);}
+ctx.fillStyle='rgba('+(row<2?'110,180,255':'70,130,210')+','+(0.6-row*0.1)+')';ctx.font='14px Courier New,monospace';ctx.fillText((x2/10+row)%7<2?'-':'~',x2,y2);}}
+var gh=document.getElementById('gh');
+if(game.on){game.x+=(game.tx-game.x)*0.18;game.x=Math.max(0,Math.min(W-134,game.x));game.sp++;
+if(game.sp%32===0){var bad=Math.random()<0.28,W1=['LLM','RAG','AWS','LoRA','FastAPI','Docker','PyTorch','LangChain','Airflow'],W2=['null','OOM','404','timeout'];game.tok.push({x:30+Math.random()*(W-60),y:-10,v:1.6+Math.random()*1.6+game.score*0.04,bad:bad,w:bad?W2[Math.floor(Math.random()*W2.length)]:W1[Math.floor(Math.random()*W1.length)]});}
+for(var u=game.tok.length-1;u>=0;u--){var tk=game.tok[u];tk.y+=tk.v;ctx.font='15px Courier New,monospace';ctx.fillStyle=tk.bad?'#f85149':'#3fb950';ctx.fillText(tk.w,tk.x,tk.y);
+var sy2=oy-34+Math.sin(game.x*0.018+t*0.035)*5;
+if(tk.y>sy2-6&&tk.y<sy2+60&&tk.x>game.x-10&&tk.x<game.x+144){if(tk.bad){game.lives--;burst(tk.x,tk.y,14);}else{game.score++;}game.tok.splice(u,1);if(game.lives<=0)endGame();continue;}
+if(tk.y>H+10)game.tok.splice(u,1);}
+gh.style.display='block';gh.textContent='score '+game.score+'   lives '+game.lives+'   (esc to quit)';}else{gh.style.display='none';game.x=((t*0.45)%(W+300))-150;}
+var shY=oy-34+Math.sin(game.x*0.018+t*0.035)*5;ctx.textAlign='left';ctx.font='13px Courier New,monospace';ctx.fillStyle='rgba(230,237,243,0.95)';for(var s2=0;s2<SHIP.length;s2++)ctx.fillText(SHIP[s2],game.x,shY+s2*13);
+if(!game.on){ctx.fillStyle='rgba(200,210,220,0.9)';ctx.font='12px Courier New,monospace';ctx.fillText('B.Tech, Naval Architecture and Ocean Engineering, IIT Madras   >>>   now building AI',Math.max(20,Math.min(game.x,W-560)),oy+96);}
+for(var b2=bursts.length-1;b2>=0;b2--){var uu=bursts[b2];uu.x+=uu.vx;uu.y+=uu.vy;uu.vy+=0.04;uu.l-=0.014;if(uu.l<=0){bursts.splice(b2,1);continue;}ctx.fillStyle='rgba(230,237,243,'+uu.l+')';ctx.font='13px Courier New,monospace';ctx.fillText(uu.c,uu.x,uu.y);}
+requestAnimationFrame(frame);}
+function endGame(){game.on=false;if(game.score>game.best)game.best=game.score;say('game over. score '+game.score+' (best '+game.best+')','bl');if(game.score>=12)say('you caught enough skills to hire me. type: hire','ok');else say('type play to try again.','dim');}
+var lines=['AI Engineer | LLMs | Agentic AI','Trained as a naval architect. Building AI for a living.','Production ML on AWS'],li=0,ci=0,dir=1,el=document.getElementById('typed');
+function type(){var l=lines[li];if(dir===1){ci++;el.textContent=l.slice(0,ci);if(ci>=l.length){dir=0;setTimeout(function(){dir=-1;type()},1600);return;}}else if(dir===-1){ci--;el.textContent=l.slice(0,ci);if(ci<=0){dir=1;li=(li+1)%lines.length;}}setTimeout(type,dir===-1?20:50);}
+setInterval(function(){var c=document.getElementById('cur');c.style.visibility=c.style.visibility==='hidden'?'visible':'hidden';},500);
+var out=document.getElementById('out'),inp=document.getElementById('in'),hist=[],hi=0;
+function say(txt,cls){var d=document.createElement('div');if(cls)d.className=cls;d.textContent=txt;out.appendChild(d);out.scrollTop=out.scrollHeight;}
+function links(){var d=document.createElement('div');[['github','https://github.com/niket420'],['linkedin','https://linkedin.com/in/niketanand07'],['email','mailto:niketanand420@gmail.com']].forEach(function(p,i){if(i)d.appendChild(document.createTextNode('  |  '));var a=document.createElement('a');a.href=p[1];a.target='_blank';a.rel='noopener';a.textContent=p[0];d.appendChild(a);});out.appendChild(d);out.scrollTop=out.scrollHeight;}
+var CMD={
+help:function(){say('about, projects, skills, experience, education, neofetch, contact, hire, play, clear','dim');},
+about:function(){say('AI/ML engineer, IIT Madras 2026. I build LLM systems, agentic workflows and production ML on AWS. Trained as a naval architect, ended up in AI.');},
+ls:function(){CMD.projects();},
+projects:function(){say('CodeClik: agentic AI code editor\nBirdCLEF+ 2025: 206-class audio classification (loss 0.23)\nMLOps portfolio: FastAPI, DVC CI, MongoDB\nChurn prediction: Random Forest, 87% accuracy, 85% F1');},
+skills:function(){say('Python, SQL, PyTorch, TensorFlow, LangChain, FastAPI, AWS (Lambda, ECS, S3, Bedrock), Docker, Airflow, DVC, MLflow, Prometheus, Grafana, Git');},
+experience:function(){say('ML Engineer, Credit Saison India (2026-)\nAI Developer, LiquidMind.AI (2025)\nGenerative AI Intern, Jidoka Technologies (2024-25)\nResearch Intern, IIT Madras (2024-25)');},
+education:function(){say('B.Tech, Naval Architecture and Ocean Engineering. IIT Madras, 2022-2026. CGPA 8.17/10');},
+neofetch:function(){say('        /|          niket@iitm\n       / |          ------------\n      /__|__        role     AI/ML engineer\n  ___|_______|__    edu      IIT Madras, 2026\n  \\_____________/   now      Credit Saison India\n~~~~~~~~~~~~~~~~~   stack    Python, PyTorch, AWS\n                    focus    LLMs, agents, MLOps','bl');},
+contact:function(){links();},
+hire:function(){say('Great decision. Reach me here:','ok');links();burst(W/2,H/2,70);},
+play:function(){game.on=true;game.score=0;game.lives=3;game.tok=[];game.x=W/2;game.tx=W/2-66;say('catch green skills with the ship. avoid red bugs. mouse or arrow keys. esc to quit.','dim');inp.blur();},
+clear:function(){out.innerHTML='';}};
+inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){var v=inp.value.trim().toLowerCase();inp.value='';if(!v)return;hist.push(v);hi=hist.length;say('> '+v,'dim');var k=v.replace(/^sudo\s+/,'').replace(/\s+niket$/,'');if(CMD[k])CMD[k]();else say('command not found: '+v+'. try help','dim');}
+else if(e.key==='ArrowUp'&&hi>0){hi--;inp.value=hist[hi];e.preventDefault();}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault();}else if(e.key==='Escape'){inp.blur();}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&game.on){endGame();return;}
+if(game.on){if(e.key==='ArrowLeft'||e.key==='a')game.tx-=70;if(e.key==='ArrowRight'||e.key==='d')game.tx+=70;return;}
+if(e.key==='/'){e.preventDefault();inp.focus();}});
+var boot=document.getElementById('boot'),BL=['niket-os 1.0   (iitm kernel 2026)','[  ok  ] mounting /projects','[  ok  ] loading llm modules ...... rag, agents, tool-calling','[  ok  ] starting aws services .... lambda, ecs, s3','[  ok  ] charting constellations','[  ok  ] launching ship','','welcome, visitor.'],bi=0,started=false;
+function start(){if(started)return;started=true;boot.style.opacity='0';setTimeout(function(){boot.style.display='none';},750);type();
+document.querySelectorAll('.st b').forEach(function(b){var n=+b.getAttribute('data-n'),s=b.getAttribute('data-s'),f=0;var iv=setInterval(function(){f++;var v=Math.round(n*Math.min(1,f/40));b.textContent=v+(f>=40?s:'');if(f>=40)clearInterval(iv);},30);});
+say('type help, or try: neofetch  |  play  |  hire','dim');}
+var bt=setInterval(function(){if(bi<BL.length){var d=document.createElement('div');var tx=BL[bi];if(tx.indexOf('[  ok  ]')===0){var s=document.createElement('span');s.className='ok';s.textContent='[  ok  ]';d.appendChild(s);d.appendChild(document.createTextNode(tx.slice(8)));}else d.textContent=tx;boot.appendChild(d);bi++;}else{clearInterval(bt);setTimeout(start,500);}},230);
+boot.addEventListener('pointerdown',function(){clearInterval(bt);start();});
+frame();
+</script>
+</body>
+</html>
